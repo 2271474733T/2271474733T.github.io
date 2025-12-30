@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="wechat-webview-api-version" content="1.0"> <!-- 微信适配关键标签 -->
+    <title>婚礼邀请函</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fffbf5 0%, #fef6e9 100%);
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #fffbf5 0%, #fef6e9 100%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            touch-action: tap;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cover-title {
+            font-size: clamp(1.8rem, 10vw, 3rem);
+            color: #e5989b;
+            margin-bottom: 16px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(229, 152, 155, 0.2);
+        }
+
+        .cover-tip {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            color: #8c7c72;
+            margin-bottom: 32px;
+            letter-spacing: 2px;
+        }
+
+        .cover-icon {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #e5989b;
+            border-radius: 50%;
+            border-style: dashed;
+            animation: pulse 2s infinite ease-in-out;
+            box-shadow: 0 0 15px rgba(229, 152, 155, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+                border-color: #e5989b;
+            }
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+                border-color: #d88386;
+            }
+        }
+
+        #invitation {
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 16px;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(253, 251, 248, 0.5);
+        }
+
+        .invitation-img {
+            max-width: 100%;
+            max-height: 100vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(140, 124, 114, 0.2);
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div id="cover">
+        <h1 class="cover-title">婚礼邀请函</h1>
+        <p class="cover-tip">触摸屏幕，开启幸福时刻</p>
+        <div class="cover-icon"></div>
+    </div>
+
+    <div id="invitation">
+        <!-- 替换为你的邀请函照片【网络图片地址】（必须是公开可访问的网络图片） -->
+        <img src="https://wx1.sinaimg.cn/mw2000/006GTCvxly1i8sz94s85ej31z4140jxk.jpg" alt="婚礼邀请函" class="invitation-img">
+    </div>
+
+    <script>
+        const cover = document.getElementById('cover');
+        const invitation = document.getElementById('invitation');
+
+        function showInvitation() {
+            cover.style.opacity = 0;
+            cover.style.pointerEvents = 'none';
+            setTimeout(() => {
+                invitation.style.opacity = 1;
+            }, 500);
+        }
+
+        cover.addEventListener('click', showInvitation);
+        cover.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            showInvitation();
+        });
+    </script>
+</body>
+</html>
